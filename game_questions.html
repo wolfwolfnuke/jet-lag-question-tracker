@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Questions</title>
+<style>
+:root{--bg:#f4f6f9;--card-bg:#fff;--text:#2c3e50;--muted:#7f8c8d;--accent:#3498db;--border:#e1e8ed;--radius:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.4;font-size:15px}
+header{background:linear-gradient(135deg,#2c3e50 0%,#3498db 100%);color:#fff;padding:1.2rem 1rem;text-align:center;position:relative}
+header h1{font-size:1.4rem;font-weight:700}
+#reset{position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:.35rem .75rem;font-size:.85rem;cursor:pointer;font-family:inherit;transition:background .15s}
+#reset:hover{background:rgba(255,255,255,.35)}
+.container{max-width:900px;margin:0 auto;padding:.75rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.7rem;align-items:start}
+.card{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--border)}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:.6rem .9rem;border-bottom:1px solid var(--border);background:#fafbfc}
+.card-header h2{font-size:1.05rem;font-weight:600}
+.draw-badge{font-size:.78rem;background:#e8f4fd;color:var(--accent);padding:.2rem .55rem;border-radius:12px;font-weight:500;white-space:nowrap;border:1px solid #cce5f8}
+.card-body{padding:.55rem .9rem .75rem}
+.count{font-size:.72rem;color:var(--muted);margin-bottom:.4rem}
+.question{font-style:italic;color:#555;margin-bottom:.55rem;padding:.4rem .7rem;background:#f8f9fb;border-left:3px solid var(--accent);border-radius:0 4px 4px 0;font-size:.88rem}
+ul{list-style:none;display:grid;gap:.3rem}
+.item-list{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.item-list li,.distance-list li,.photo-list li{padding:.3rem .55rem;border-radius:4px;font-size:.85rem;border:1px solid var(--border);cursor:pointer;transition:background .15s,opacity .15s;user-select:none}
+.item-list li{background:#f8fafc}
+.item-list li:hover{background:#deeaf8}
+.distance-list{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.distance-list li{background:#f8fafc;text-align:center;font-family:"SF Mono","Fira Code","Cascadia Code",monospace}
+.distance-list li:hover{background:#deeaf8}
+.photo-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.photo-list li{background:#fef9f0;text-align:center;border:1px solid #f0e6d3}
+.photo-list li:hover{background:#f5edd8}
+.item-list li.used,.distance-list li.used,.photo-list li.used{opacity:.4;background:#eee!important;pointer-events:none}
+#used-section{grid-column:1/-1;margin-top:.5rem}
+#used-section .card-header h2{color:var(--muted)}
+#used-section .card-body ul{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#used-section .card-body li{background:#eee!important;border-color:#ddd;color:#999;opacity:.7}
+#used-section .card-body li:hover{opacity:1;background:#e8e8e8!important}
+@media(max-width:500px){.card-header{flex-direction:column;gap:.25rem;text-align:center}.item-list,.distance-list,.photo-list{grid-template-columns:1fr 1fr}#reset{position:static;transform:none;margin-top:.5rem;display:inline-block}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Game Questions</h1>
+<button id="reset" onclick="resetAll()">Reset</button>
+</header>
+
+<div class="container" id="cardContainer">
+
+<div class="card" id="matching" data-category="Matching">
+<div class="card-header">
+<h2>Matching</h2>
+<span class="draw-badge">Draw 3, Pick 1</span>
+</div>
+<div class="card-body">
+<p class="question">Is your nearest _____ the same as my nearest _____?</p>
+<div class="count" id="count-matching">0 used</div>
+<ul class="item-list" id="list-matching">
+<li data-label="Commercial Airport">Commercial Airport</li>
+<li data-label="Transit Line">Transit Line</li>
+<li data-label="Station's Name Length">Station's Name Length</li>
+<li data-label="Street or Path">Street or Path</li>
+<li data-label="1st Admin (State)">1st Admin (State)</li>
+<li data-label="2nd Admin (County)">2nd Admin (County)</li>
+<li data-label="3rd Admin (Municipality | City | Town)">3rd Admin (Municipality | City | Town)</li>
+<li data-label="4th Admin (Borough)">4th Admin (Borough)</li>
+<li data-label="Mountain">Mountain</li>
+<li data-label="Landmass">Landmass</li>
+<li data-label="Park">Park</li>
+<li data-label="Amusement Park">Amusement Park</li>
+<li data-label="Zoo">Zoo</li>
+<li data-label="Aquarium">Aquarium</li>
+<li data-label="Golf Course">Golf Course</li>
+<li data-label="Museum">Museum</li>
+<li data-label="Movie Theatre">Movie Theatre</li>
+<li data-label="Hospital">Hospital</li>
+<li data-label="Library">Library</li>
+<li data-label="Foreign Consulate">Foreign Consulate</li>
+</ul>
+</div>
+</div>
+
+<div class="card" id="measuring" data-category="Measuring">
+<div class="card-header">
+<h2>Measuring</h2>
+<span class="draw-badge">Draw 3, Pick 1</span>
+</div>
+<div class="card-body">
+<p class="question">Compared to me, are you closer to or further from _____?</p>
+<div class="count" id="count-measuring">0 used</div>
+<ul class="item-list" id="list-measuring">
+<li data-label="A Commercial Airport">A Commercial Airport</li>
+<li data-label="A High Speed Train Line">A High Speed Train Line</li>
+<li data-label="A Rail Station">A Rail Station</li>
+<li data-label="An International Border">An International Border</li>
+<li data-label="A 1st Admin Border (State)">A 1st Admin Border (State)</li>
+<li data-label="A 2nd Admin Border (County)">A 2nd Admin Border (County)</li>
+<li data-label="4th Admin (Borough)">4th Admin (Borough)</li>
+<li data-label="Sea Level">Sea Level</li>
+<li data-label="A Body of Water">A Body of Water</li>
+<li data-label="A Coastline">A Coastline</li>
+<li data-label="A Mountain">A Mountain</li>
+<li data-label="A Park">A Park</li>
+<li data-label="Amusement Park">Amusement Park</li>
+<li data-label="Zoo">Zoo</li>
+<li data-label="Aquarium">Aquarium</li>
+<li data-label="Golf Course">Golf Course</li>
+<li data-label="Museum">Museum</li>
+<li data-label="Movie Theatre">Movie Theatre</li>
+<li data-label="Hospital">Hospital</li>
+<li data-label="Library">Library</li>
+<li data-label="Foreign Consulate">Foreign Consulate</li>
+</ul>
+</div>
+</div>
+
+<div class="card" id="thermometer" data-category="Thermometer">
+<div class="card-header">
+<h2>Thermometer</h2>
+<span class="draw-badge">Draw 2, Pick 1</span>
+</div>
+<div class="card-body">
+<p class="question">I just travelled (at least) [Distance]. Am I hotter or colder?</p>
+<div class="count" id="count-thermometer">0 used</div>
+<ul class="distance-list" id="list-thermometer">
+<li data-label="0.5 mi / 805 m">0.5 mi / 805 m</li>
+<li data-label="3 mi / 4.8 km">3 mi / 4.8 km</li>
+</ul>
+</div>
+</div>
+
+<div class="card" id="radar" data-category="Radar">
+<div class="card-header">
+<h2>Radar</h2>
+<span class="draw-badge">Draw 2, Pick 1</span>
+</div>
+<div class="card-body">
+<p class="question">Are you within [Distance] of me?</p>
+<div class="count" id="count-radar">0 used</div>
+<ul class="distance-list" id="list-radar">
+<li data-label="0.25 mi / 402 m">0.25 mi / 402 m</li>
+<li data-label="0.50 mi / 805 m">0.50 mi / 805 m</li>
+<li data-label="1 mi / 1.6 km">1 mi / 1.6 km</li>
+<li data-label="3 mi / 4.8 km">3 mi / 4.8 km</li>
+<li data-label="5 mi / 8.0 km">5 mi / 8.0 km</li>
+<li data-label="10 mi / 16.0 km">10 mi / 16.0 km</li>
+<li data-label="25 mi / 40.0 km">25 mi / 40.0 km</li>
+<li data-label="50 mi / 80.5 km">50 mi / 80.5 km</li>
+<li data-label="100 mi / 160.9 km">100 mi / 160.9 km</li>
+</ul>
+</div>
+</div>
+
+<div class="card" id="photos" data-category="Photos">
+<div class="card-header">
+<h2>Photos</h2>
+<span class="draw-badge">Draw 1</span>
+</div>
+<div class="card-body">
+<p class="question">Send a photo of [subject].</p>
+<div class="count" id="count-photos">0 used</div>
+<ul class="photo-list" id="list-photos">
+<li data-label="A Tree">A Tree</li>
+<li data-label="The Sky">The Sky</li>
+<li data-label="You">You</li>
+<li data-label="Widest Street">Widest Street</li>
+<li data-label="Tallest structure in your sightline">Tallest structure in your sightline</li>
+<li data-label="Any building visible from station">Any building visible from station</li>
+</ul>
+</div>
+</div>
+
+</div>
+
+<script>
+const COOKIE_NAME = 'game_questions_used';
+
+function getCookie(name){
+  const match = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+  return match ? decodeURIComponent(match[2]) : null;
+}
+function setCookie(name, value, days=365){
+  const d = new Date();
+  d.setTime(d.getTime() + days*24*60*60*1000);
+  document.cookie = name + '=' + encodeURIComponent(value) + ';expires=' + d.toUTCString() + ';path=/';
+}
+function deleteCookie(name){
+  document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/';
+}
+function getUsed(){
+  try{return JSON.parse(getCookie(COOKIE_NAME))||[]}catch(e){return[]}
+}
+function saveUsed(arr){
+  setCookie(COOKIE_NAME, JSON.stringify(arr));
+}
+
+function markUsed(li){
+  const label=li.getAttribute('data-label');
+  const cat=li.closest('[data-category]')?.getAttribute('data-category')||'Unknown';
+  if(!label)return;
+  const used=getUsed();
+  if(used.some(u=>u.label===label))return;
+  used.push({label,category:cat});
+  saveUsed(used);
+  render();
+}
+
+function markUnused(label){
+  let used=getUsed().filter(u=>u.label!==label);
+  saveUsed(used);
+  render();
+}
+
+function render(){
+  const used=getUsed();
+  const allItems=document.querySelectorAll('.card-body li');
+  allItems.forEach(li=>{
+    const label=li.getAttribute('data-label');
+    const usedEntry=used.find(u=>u.label===label);
+    if(usedEntry){
+      li.classList.add('used');
+    }else{
+      li.classList.remove('used');
+    }
+  });
+
+  // update counts
+  document.querySelectorAll('.card').forEach(card=>{
+    const cat=card.getAttribute('data-category');
+    const countEl=card.querySelector('.count');
+    if(countEl){
+      const n=used.filter(u=>u.category===cat).length;
+      countEl.textContent=n+' used';
+    }
+  });
+
+  // render used section
+  let usedSection=document.getElementById('used-section');
+  if(used.length===0){
+    if(usedSection)usedSection.remove();
+    return;
+  }
+  if(!usedSection){
+    usedSection=document.createElement('div');
+    usedSection.id='used-section';
+    usedSection.className='card';
+    usedSection.innerHTML='<div class="card-header"><h2>Used</h2></div><div class="card-body"><ul id="used-list"></ul></div>';
+    document.getElementById('cardContainer').appendChild(usedSection);
+  }
+  const usedList=document.getElementById('used-list');
+  usedList.innerHTML='';
+  used.forEach(u=>{
+    const li=document.createElement('li');
+    li.textContent=u.label+' ('+u.category+')';
+    li.style.cursor='pointer';
+    li.addEventListener('click',()=>markUnused(u.label));
+    usedList.appendChild(li);
+  });
+}
+
+// attach click listeners to all list items
+document.addEventListener('DOMContentLoaded',()=>{
+  render();
+  document.querySelectorAll('.card-body li').forEach(li=>{
+    li.addEventListener('click',()=>{
+      if(li.classList.contains('used')) return;
+      markUsed(li);
+    });
+  });
+});
+
+function resetAll(){
+  deleteCookie(COOKIE_NAME);
+  render();
+}
+</script>
+
+</body>
+</html>
